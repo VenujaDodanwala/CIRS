@@ -5,7 +5,6 @@
 - [PROJECT.md](PROJECT.md) - Project overview and scope <!-- Root file entry. -->
 - [FILE_INDEX.md](FILE_INDEX.md) - This file <!-- Root file entry. -->
 - [QUICK_START.md](QUICK_START.md) - Setup and usage instructions <!-- Root file entry. -->
-- [GITHUB_UPLOAD_GUIDE.md](GITHUB_UPLOAD_GUIDE.md) - GitHub upload instructions <!-- Root file entry. -->
 <!-- Spacer for readability. -->
 ## Student <!-- Section heading for student pages. -->
 - [student/report-issue.html](student/report-issue.html) - Issue submission form <!-- Student file entry. -->
@@ -20,3 +19,4 @@
 - [assets/app.js](assets/app.js) - Storage helpers and utilities <!-- Asset file entry. -->
 - [assets/student.js](assets/student.js) - Student page logic <!-- Asset file entry. -->
 - [assets/admin.js](assets/admin.js) - Admin page logic <!-- Asset file entry. -->
+
