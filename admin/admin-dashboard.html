@@ -1,0 +1,121 @@
+<!DOCTYPE html> <!-- Declare the HTML5 document type. -->
+<html lang="en"> <!-- Start the HTML document and set language. -->
+<head> <!-- Open the document head. -->
+  <meta charset="UTF-8" /> <!-- Set UTF-8 character encoding. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Enable responsive viewport scaling. -->
+  <title>CIRS | Admin Dashboard</title> <!-- Set the browser tab title. -->
+  <link rel="stylesheet" href="../assets/styles.css" /> <!-- Load shared styles. -->
+</head> <!-- Close the document head. -->
+<body data-page="admin-dashboard"> <!-- Open body and mark the admin dashboard page. -->
+  <header class="site-header"> <!-- Start the site header. -->
+    <div class="brand">CIRS</div> <!-- Show the site brand. -->
+    <nav class="site-nav"> <!-- Start the main navigation. -->
+      <a href="../index.html">Home</a> <!-- Link back to landing page. -->
+      <button class="btn link" id="logout-btn" type="button">Logout</button> <!-- Logout button. -->
+    </nav> <!-- Close the navigation. -->
+  </header> <!-- Close the header. -->
+  <!-- Spacer for layout separation. -->
+  <main class="page"> <!-- Start main content. -->
+    <section class="page-header"> <!-- Start page header section. -->
+      <h1>Admin Dashboard</h1> <!-- Page heading. -->
+      <p>Manage all reported issues and update their status.</p> <!-- Page description. -->
+    </section> <!-- Close page header. -->
+    <!-- Spacer for layout separation. -->
+    <section class="summary-grid"> <!-- Start summary widget grid. -->
+      <article class="summary-card"> <!-- Start total summary card. -->
+        <h3>Total Issues</h3> <!-- Summary label. -->
+        <p id="total-count">0</p> <!-- Total count value. -->
+      </article> <!-- Close total summary card. -->
+      <article class="summary-card"> <!-- Start pending summary card. -->
+        <h3>Pending</h3> <!-- Summary label. -->
+        <p id="pending-count">0</p> <!-- Pending count value. -->
+      </article> <!-- Close pending summary card. -->
+      <article class="summary-card"> <!-- Start in-progress summary card. -->
+        <h3>In Progress</h3> <!-- Summary label. -->
+        <p id="progress-count">0</p> <!-- In-progress count value. -->
+      </article> <!-- Close in-progress summary card. -->
+      <article class="summary-card"> <!-- Start resolved summary card. -->
+        <h3>Resolved</h3> <!-- Summary label. -->
+        <p id="resolved-count">0</p> <!-- Resolved count value. -->
+      </article> <!-- Close resolved summary card. -->
+    </section> <!-- Close summary grid. -->
+    <!-- Spacer for layout separation. -->
+    <section class="filters"> <!-- Start filters section. -->
+      <div class="filter-group"> <!-- Start status filter group. -->
+        <label for="admin-status">Status</label> <!-- Label for status filter. -->
+        <select id="admin-status"> <!-- Status filter dropdown. -->
+          <option value="All">All</option> <!-- All statuses option. -->
+          <option value="Pending">Pending</option> <!-- Pending option. -->
+          <option value="In Progress">In Progress</option> <!-- In-progress option. -->
+          <option value="Resolved">Resolved</option> <!-- Resolved option. -->
+        </select> <!-- Close status filter. -->
+      </div> <!-- Close status filter group. -->
+      <div class="filter-group"> <!-- Start category filter group. -->
+        <label for="admin-category">Category</label> <!-- Label for category filter. -->
+        <select id="admin-category"> <!-- Category filter dropdown. -->
+          <option value="All">All</option> <!-- All categories option. -->
+          <option>Wi-Fi/Internet</option> <!-- Category option. -->
+          <option>Furniture</option> <!-- Category option. -->
+          <option>Lighting/Electricity</option> <!-- Category option. -->
+          <option>Cleanliness</option> <!-- Category option. -->
+          <option>Lab Equipment</option> <!-- Category option. -->
+          <option>Classroom</option> <!-- Category option. -->
+          <option>Other</option> <!-- Category option. -->
+        </select> <!-- Close category filter. -->
+      </div> <!-- Close category filter group. -->
+      <div class="filter-group wide"> <!-- Start search filter group. -->
+        <label for="admin-search">Search</label> <!-- Label for search input. -->
+        <input <!-- Start search input. -->
+          type="search" <!-- Define search input type. -->
+          id="admin-search" <!-- Set search input id. -->
+          placeholder="Search by category, location, or description" <!-- Provide search hint. -->
+        /> <!-- Close search input. -->
+      </div> <!-- Close search filter group. -->
+      <div class="filter-group"> <!-- Start sort filter group. -->
+        <label for="admin-sort">Sort</label> <!-- Label for sort select. -->
+        <select id="admin-sort"> <!-- Sort dropdown. -->
+          <option value="newest">Newest first</option> <!-- Newest option. -->
+          <option value="oldest">Oldest first</option> <!-- Oldest option. -->
+        </select> <!-- Close sort select. -->
+      </div> <!-- Close sort filter group. -->
+    </section> <!-- Close filters section. -->
+    <!-- Spacer for layout separation. -->
+    <section class="action-row"> <!-- Start actions row. -->
+      <button class="btn primary" id="export-csv" type="button">Export CSV</button> <!-- Export CSV button. -->
+      <button class="btn ghost" id="print-btn" type="button">Print / PDF</button> <!-- Print/PDF button. -->
+      <button class="btn ghost" id="seed-btn" type="button">Seed Demo Data</button> <!-- Seed demo data button. -->
+    </section> <!-- Close actions row. -->
+    <!-- Spacer for layout separation. -->
+    <section class="table-card"> <!-- Start table card. -->
+      <div class="table-header"> <!-- Start table header row. -->
+        <h2>All Issues</h2> <!-- Table heading. -->
+        <span id="issue-count" class="muted"></span> <!-- Results count label. -->
+      </div> <!-- Close table header. -->
+      <div class="table-wrap"> <!-- Start table wrapper. -->
+        <table> <!-- Start issues table. -->
+          <thead> <!-- Start table header section. -->
+            <tr> <!-- Start header row. -->
+              <th>ID</th> <!-- ID column heading. -->
+              <th>Category</th> <!-- Category column heading. -->
+              <th>Location</th> <!-- Location column heading. -->
+              <th>Description</th> <!-- Description column heading. -->
+              <th>Status</th> <!-- Status column heading. -->
+              <th>Created</th> <!-- Created column heading. -->
+              <th>Update</th> <!-- Update column heading. -->
+            </tr> <!-- Close header row. -->
+          </thead> <!-- Close table header section. -->
+          <tbody id="admin-issues"></tbody> <!-- Table body for dynamic rows. -->
+        </table> <!-- Close issues table. -->
+      </div> <!-- Close table wrapper. -->
+      <p id="admin-empty" class="empty-state" hidden>No issues available.</p> <!-- Empty state message. -->
+    </section> <!-- Close table card. -->
+  </main> <!-- Close main content. -->
+  <!-- Spacer for layout separation. -->
+  <footer class="site-footer"> <!-- Start footer. -->
+    <p>Admin updates are stored locally in the browser.</p> <!-- Footer note text. -->
+  </footer> <!-- Close footer. -->
+  <!-- Spacer for layout separation. -->
+  <script src="../assets/app.js"></script> <!-- Load shared helpers. -->
+  <script src="../assets/admin.js"></script> <!-- Load admin page logic. -->
+</body> <!-- Close body. -->
+</html> <!-- Close HTML document. -->

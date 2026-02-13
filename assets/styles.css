@@ -1,0 +1,474 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@300;400;500;600&display=swap"); /* Import the display and body fonts. */
+/* Spacer for readability. */
+:root { /* Start CSS variables scope. */
+  --bg: #f7f4ef; /* Define background color. */
+  --surface: #ffffff; /* Define surface color. */
+  --ink: #1d1a17; /* Define primary text color. */
+  --muted: #6f675f; /* Define muted text color. */
+  --accent: #e4572e; /* Define accent color. */
+  --accent-dark: #c44722; /* Define darker accent. */
+  --sage: #2e5e4e; /* Define secondary green tone. */
+  --sand: #f0e6d9; /* Define light sand background. */
+  --border: #e5d7c7; /* Define border color. */
+  --pending: #d97b24; /* Define pending badge color. */
+  --progress: #2b7aa5; /* Define in-progress badge color. */
+  --resolved: #2f8f62; /* Define resolved badge color. */
+  --shadow: 0 18px 30px rgba(31, 24, 17, 0.12); /* Define card shadow. */
+  --radius: 18px; /* Define default border radius. */
+} /* Close :root variables. */
+/* Spacer for readability. */
+* { /* Apply base box model to all elements. */
+  box-sizing: border-box; /* Use border-box sizing. */
+} /* Close universal selector. */
+/* Spacer for readability. */
+body { /* Style the page body. */
+  margin: 0; /* Remove default body margin. */
+  font-family: "Space Grotesk", "Segoe UI", sans-serif; /* Set primary font stack. */
+  color: var(--ink); /* Set default text color. */
+  background: radial-gradient(circle at top left, #fff7ee 0%, var(--bg) 45%, #f0ebe5 100%); /* Apply gradient background. */
+  min-height: 100vh; /* Ensure full-height page. */
+} /* Close body styles. */
+/* Spacer for readability. */
+a { /* Style all anchor links. */
+  color: inherit; /* Inherit text color. */
+  text-decoration: none; /* Remove underline. */
+} /* Close anchor styles. */
+/* Spacer for readability. */
+img { /* Style all images. */
+  max-width: 100%; /* Keep images within container width. */
+  display: block; /* Remove inline gap below images. */
+} /* Close image styles. */
+/* Spacer for readability. */
+.site-header { /* Style the sticky header. */
+  display: flex; /* Use flex layout. */
+  align-items: center; /* Center items vertically. */
+  justify-content: space-between; /* Separate brand and nav. */
+  padding: 20px clamp(20px, 4vw, 48px); /* Responsive header padding. */
+  background: rgba(255, 255, 255, 0.85); /* Semi-opaque background. */
+  border-bottom: 1px solid var(--border); /* Add bottom border. */
+  position: sticky; /* Stick header to top. */
+  top: 0; /* Position at top. */
+  z-index: 10; /* Ensure header stays above content. */
+  backdrop-filter: blur(10px); /* Add blur behind header. */
+} /* Close site-header styles. */
+/* Spacer for readability. */
+.brand { /* Style the brand text. */
+  font-family: "DM Serif Display", "Georgia", serif; /* Use display font. */
+  font-size: 28px; /* Set brand size. */
+  letter-spacing: 1px; /* Add letter spacing. */
+} /* Close brand styles. */
+/* Spacer for readability. */
+.site-nav { /* Style the navigation container. */
+  display: flex; /* Use flex layout. */
+  gap: 18px; /* Space between nav items. */
+  align-items: center; /* Center nav items vertically. */
+} /* Close site-nav styles. */
+/* Spacer for readability. */
+.site-nav a, /* Target nav links. */
+.site-nav .btn.link { /* Target link-style buttons in nav. */
+  font-weight: 500; /* Set medium weight. */
+  color: var(--muted); /* Use muted text color. */
+} /* Close nav link styles. */
+/* Spacer for readability. */
+.hero { /* Style the landing hero area. */
+  display: grid; /* Use CSS grid. */
+  gap: 32px; /* Set grid gap. */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive columns. */
+  padding: 48px clamp(20px, 4vw, 72px) 60px; /* Set responsive padding. */
+} /* Close hero styles. */
+/* Spacer for readability. */
+.hero-content h1 { /* Style the hero heading. */
+  font-family: "DM Serif Display", "Georgia", serif; /* Use display font. */
+  font-size: clamp(32px, 5vw, 54px); /* Responsive font size. */
+  margin: 10px 0 14px; /* Adjust heading margins. */
+} /* Close hero heading styles. */
+/* Spacer for readability. */
+.eyebrow { /* Style eyebrow label text. */
+  text-transform: uppercase; /* Uppercase the text. */
+  letter-spacing: 3px; /* Add letter spacing. */
+  font-size: 12px; /* Set small font size. */
+  color: var(--muted); /* Use muted color. */
+} /* Close eyebrow styles. */
+/* Spacer for readability. */
+.lead { /* Style lead paragraph. */
+  font-size: 18px; /* Set lead font size. */
+  line-height: 1.6; /* Set comfortable line height. */
+  color: var(--muted); /* Use muted color. */
+  max-width: 560px; /* Limit text width. */
+} /* Close lead styles. */
+/* Spacer for readability. */
+.cta-group { /* Style CTA button group. */
+  display: flex; /* Use flex layout. */
+  flex-wrap: wrap; /* Allow wrapping on small screens. */
+  gap: 16px; /* Space between buttons. */
+  margin-top: 24px; /* Add top margin. */
+} /* Close CTA group styles. */
+/* Spacer for readability. */
+.hero-card { /* Style the hero card container. */
+  background: var(--surface); /* Set card background. */
+  padding: 28px; /* Add padding. */
+  border-radius: var(--radius); /* Round the corners. */
+  box-shadow: var(--shadow); /* Apply card shadow. */
+  border: 1px solid var(--border); /* Add border. */
+} /* Close hero-card styles. */
+/* Spacer for readability. */
+.hero-card h2 { /* Style hero card heading. */
+  margin-top: 0; /* Remove top margin. */
+  font-family: "DM Serif Display", "Georgia", serif; /* Use display font. */
+} /* Close hero card heading styles. */
+/* Spacer for readability. */
+.feature-list { /* Style feature list. */
+  list-style: none; /* Remove default bullets. */
+  padding: 0; /* Remove default padding. */
+  margin: 16px 0 0; /* Set top margin. */
+} /* Close feature list styles. */
+/* Spacer for readability. */
+.feature-list li { /* Style feature list items. */
+  padding: 10px 0; /* Add vertical padding. */
+  border-bottom: 1px dashed var(--border); /* Add dashed divider. */
+  color: var(--muted); /* Use muted color. */
+} /* Close feature item styles. */
+/* Spacer for readability. */
+.feature-list li:last-child { /* Target last list item. */
+  border-bottom: none; /* Remove divider from last item. */
+} /* Close last-child styles. */
+/* Spacer for readability. */
+.page { /* Style main page wrapper. */
+  padding: 36px clamp(20px, 4vw, 72px) 60px; /* Set responsive padding. */
+} /* Close page styles. */
+/* Spacer for readability. */
+.page-header h1 { /* Style page heading. */
+  font-family: "DM Serif Display", "Georgia", serif; /* Use display font. */
+  font-size: clamp(26px, 4vw, 40px); /* Set responsive size. */
+  margin-bottom: 6px; /* Reduce bottom margin. */
+} /* Close page heading styles. */
+/* Spacer for readability. */
+.page-header p { /* Style page header text. */
+  color: var(--muted); /* Use muted color. */
+  margin-top: 0; /* Remove top margin. */
+} /* Close page header text styles. */
+/* Spacer for readability. */
+.card { /* Style generic card. */
+  background: var(--surface); /* Set card background. */
+  border-radius: var(--radius); /* Round corners. */
+  border: 1px solid var(--border); /* Add border. */
+  box-shadow: var(--shadow); /* Apply shadow. */
+} /* Close card styles. */
+/* Spacer for readability. */
+.form-card { /* Style the form card. */
+  padding: 28px; /* Add padding. */
+} /* Close form-card styles. */
+/* Spacer for readability. */
+.form-grid { /* Style form grid layout. */
+  display: grid; /* Use grid layout. */
+  gap: 20px; /* Set grid gap. */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* Responsive columns. */
+} /* Close form-grid styles. */
+/* Spacer for readability. */
+.form-field { /* Style form field wrapper. */
+  display: flex; /* Use flex layout. */
+  flex-direction: column; /* Stack labels and inputs. */
+  gap: 8px; /* Space between label and input. */
+} /* Close form-field styles. */
+/* Spacer for readability. */
+.form-field.full { /* Style full-width form fields. */
+  grid-column: 1 / -1; /* Span all columns. */
+} /* Close form-field full styles. */
+/* Spacer for readability. */
+label { /* Style form labels. */
+  font-weight: 600; /* Use semibold labels. */
+} /* Close label styles. */
+/* Spacer for readability. */
+input, /* Target input elements. */
+select, /* Target select elements. */
+textarea { /* Target textarea elements. */
+  font-family: inherit; /* Inherit the font. */
+  font-size: 16px; /* Set font size. */
+  padding: 12px 14px; /* Set padding. */
+  border-radius: 12px; /* Round corners. */
+  border: 1px solid var(--border); /* Add border. */
+  background: #fff; /* Set input background. */
+} /* Close input/select/textarea styles. */
+/* Spacer for readability. */
+input:focus, /* Target focused inputs. */
+select:focus, /* Target focused selects. */
+textarea:focus { /* Target focused textareas. */
+  outline: 2px solid rgba(228, 87, 46, 0.3); /* Add focus outline. */
+  border-color: var(--accent); /* Highlight border. */
+} /* Close focus styles. */
+/* Spacer for readability. */
+.hint { /* Style hint text. */
+  color: var(--muted); /* Use muted color. */
+  font-size: 13px; /* Set smaller font size. */
+  margin: 0; /* Remove margin. */
+} /* Close hint styles. */
+/* Spacer for readability. */
+.field-error { /* Style form error text. */
+  color: #b73020; /* Use red error color. */
+  font-size: 13px; /* Set smaller font size. */
+  min-height: 16px; /* Reserve space for error. */
+} /* Close field-error styles. */
+/* Spacer for readability. */
+.form-actions { /* Style form action row. */
+  display: flex; /* Use flex layout. */
+  flex-wrap: wrap; /* Allow wrapping. */
+  gap: 12px; /* Space between actions. */
+  margin-top: 20px; /* Add top margin. */
+  align-items: center; /* Align items vertically. */
+} /* Close form-actions styles. */
+/* Spacer for readability. */
+.form-success { /* Style form success text. */
+  margin-top: 14px; /* Add top margin. */
+  color: var(--resolved); /* Use resolved green. */
+  font-weight: 600; /* Make text bold. */
+} /* Close form-success styles. */
+/* Spacer for readability. */
+.form-error { /* Style form error text. */
+  margin-top: 12px; /* Add top margin. */
+  color: #b73020; /* Use red error color. */
+  font-weight: 600; /* Make text bold. */
+} /* Close form-error styles. */
+/* Spacer for readability. */
+.btn { /* Style button base. */
+  border: none; /* Remove border. */
+  border-radius: 999px; /* Make pill shape. */
+  padding: 12px 20px; /* Add button padding. */
+  font-weight: 600; /* Set font weight. */
+  font-size: 15px; /* Set font size. */
+  cursor: pointer; /* Show pointer cursor. */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Animate hover effects. */
+} /* Close btn styles. */
+/* Spacer for readability. */
+.btn.primary { /* Style primary button. */
+  background: var(--accent); /* Set accent background. */
+  color: #fff; /* Set white text. */
+  box-shadow: 0 10px 20px rgba(228, 87, 46, 0.25); /* Add shadow. */
+} /* Close primary button styles. */
+/* Spacer for readability. */
+.btn.primary:hover { /* Style primary hover. */
+  transform: translateY(-1px); /* Lift slightly. */
+  box-shadow: 0 12px 24px rgba(228, 87, 46, 0.3); /* Increase shadow. */
+} /* Close primary hover styles. */
+/* Spacer for readability. */
+.btn.ghost { /* Style ghost button. */
+  background: var(--sand); /* Use sand background. */
+  color: var(--ink); /* Use ink text color. */
+} /* Close ghost button styles. */
+/* Spacer for readability. */
+.btn.link { /* Style link-like button. */
+  background: transparent; /* Use transparent background. */
+  padding: 8px 10px; /* Reduce padding. */
+} /* Close link button styles. */
+/* Spacer for readability. */
+.issue-grid { /* Style issue card grid. */
+  display: grid; /* Use grid layout. */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive columns. */
+  gap: 18px; /* Set grid gap. */
+  margin-top: 20px; /* Add top margin. */
+} /* Close issue-grid styles. */
+/* Spacer for readability. */
+.issue-card { /* Style individual issue cards. */
+  padding: 20px; /* Add padding. */
+  border-radius: 16px; /* Round corners. */
+  border: 1px solid var(--border); /* Add border. */
+  background: var(--surface); /* Set background. */
+  box-shadow: 0 12px 24px rgba(31, 24, 17, 0.08); /* Apply shadow. */
+} /* Close issue-card styles. */
+/* Spacer for readability. */
+.issue-card h3 { /* Style issue card titles. */
+  margin: 0 0 6px; /* Adjust margins. */
+  font-size: 18px; /* Set font size. */
+} /* Close issue-card h3 styles. */
+/* Spacer for readability. */
+.issue-meta { /* Style issue meta text. */
+  color: var(--muted); /* Use muted color. */
+  font-size: 13px; /* Set font size. */
+  margin-bottom: 12px; /* Add bottom margin. */
+} /* Close issue-meta styles. */
+/* Spacer for readability. */
+.status-badge { /* Style status badges. */
+  display: inline-flex; /* Align badge content inline. */
+  padding: 4px 10px; /* Add padding. */
+  border-radius: 999px; /* Make pill shape. */
+  font-size: 12px; /* Set font size. */
+  font-weight: 600; /* Set font weight. */
+  color: #fff; /* Set text color. */
+} /* Close status-badge styles. */
+/* Spacer for readability. */
+.status-pending { /* Style pending badge. */
+  background: var(--pending); /* Use pending color. */
+} /* Close status-pending styles. */
+/* Spacer for readability. */
+.status-progress { /* Style in-progress badge. */
+  background: var(--progress); /* Use in-progress color. */
+} /* Close status-progress styles. */
+/* Spacer for readability. */
+.status-resolved { /* Style resolved badge. */
+  background: var(--resolved); /* Use resolved color. */
+} /* Close status-resolved styles. */
+/* Spacer for readability. */
+.details { /* Style issue details block. */
+  margin-top: 12px; /* Add top margin. */
+  border-top: 1px dashed var(--border); /* Add dashed divider. */
+  padding-top: 12px; /* Add top padding. */
+} /* Close details styles. */
+/* Spacer for readability. */
+.details summary { /* Style details summary. */
+  cursor: pointer; /* Show pointer cursor. */
+  font-weight: 600; /* Use bold text. */
+} /* Close details summary styles. */
+/* Spacer for readability. */
+.timeline { /* Style history timeline list. */
+  margin-top: 10px; /* Add top margin. */
+  padding-left: 0; /* Remove left padding. */
+  list-style: none; /* Remove list bullets. */
+} /* Close timeline styles. */
+/* Spacer for readability. */
+.timeline li { /* Style timeline list items. */
+  margin-bottom: 6px; /* Add spacing between items. */
+  color: var(--muted); /* Use muted color. */
+  font-size: 13px; /* Set font size. */
+} /* Close timeline item styles. */
+/* Spacer for readability. */
+.filters { /* Style filter wrapper. */
+  display: grid; /* Use grid layout. */
+  gap: 16px; /* Set grid gap. */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Responsive columns. */
+  background: var(--surface); /* Set background. */
+  border-radius: var(--radius); /* Round corners. */
+  padding: 16px; /* Add padding. */
+  border: 1px solid var(--border); /* Add border. */
+} /* Close filters styles. */
+/* Spacer for readability. */
+.filter-group { /* Style filter group. */
+  display: flex; /* Use flex layout. */
+  flex-direction: column; /* Stack label and control. */
+  gap: 8px; /* Space between items. */
+} /* Close filter-group styles. */
+/* Spacer for readability. */
+.filter-group.wide { /* Style wide filter group. */
+  grid-column: span 2; /* Span two columns. */
+} /* Close filter-group wide styles. */
+/* Spacer for readability. */
+.summary-grid { /* Style summary grid. */
+  display: grid; /* Use grid layout. */
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Responsive columns. */
+  gap: 16px; /* Set grid gap. */
+  margin-bottom: 20px; /* Add bottom margin. */
+} /* Close summary-grid styles. */
+/* Spacer for readability. */
+.summary-card { /* Style summary cards. */
+  background: var(--surface); /* Set background. */
+  border: 1px solid var(--border); /* Add border. */
+  border-radius: 16px; /* Round corners. */
+  padding: 16px; /* Add padding. */
+  text-align: center; /* Center text. */
+} /* Close summary-card styles. */
+/* Spacer for readability. */
+.summary-card h3 { /* Style summary card labels. */
+  font-size: 14px; /* Set font size. */
+  color: var(--muted); /* Use muted color. */
+  margin: 0 0 6px; /* Adjust margins. */
+} /* Close summary-card h3 styles. */
+/* Spacer for readability. */
+.summary-card p { /* Style summary card values. */
+  font-size: 24px; /* Set font size. */
+  margin: 0; /* Remove margin. */
+  font-weight: 600; /* Make numbers bold. */
+} /* Close summary-card p styles. */
+/* Spacer for readability. */
+.action-row { /* Style action button row. */
+  display: flex; /* Use flex layout. */
+  flex-wrap: wrap; /* Allow wrapping. */
+  gap: 12px; /* Space between buttons. */
+  margin: 18px 0; /* Add vertical margin. */
+} /* Close action-row styles. */
+/* Spacer for readability. */
+.table-card { /* Style table card. */
+  background: var(--surface); /* Set background. */
+  border-radius: var(--radius); /* Round corners. */
+  border: 1px solid var(--border); /* Add border. */
+  box-shadow: var(--shadow); /* Apply shadow. */
+  padding: 18px; /* Add padding. */
+} /* Close table-card styles. */
+/* Spacer for readability. */
+.table-header { /* Style table header. */
+  display: flex; /* Use flex layout. */
+  align-items: center; /* Center items vertically. */
+  justify-content: space-between; /* Space between title and count. */
+  margin-bottom: 12px; /* Add bottom margin. */
+} /* Close table-header styles. */
+/* Spacer for readability. */
+.table-wrap { /* Style table wrapper. */
+  overflow-x: auto; /* Enable horizontal scroll. */
+} /* Close table-wrap styles. */
+/* Spacer for readability. */
+table { /* Style table element. */
+  width: 100%; /* Full width table. */
+  border-collapse: collapse; /* Collapse table borders. */
+  min-width: 720px; /* Ensure minimum table width. */
+} /* Close table styles. */
+/* Spacer for readability. */
+th, /* Target table headers. */
+td { /* Target table cells. */
+  text-align: left; /* Left-align text. */
+  padding: 12px 10px; /* Add cell padding. */
+  border-bottom: 1px solid var(--border); /* Add row divider. */
+  font-size: 14px; /* Set text size. */
+} /* Close cell styles. */
+/* Spacer for readability. */
+th { /* Style table header cells. */
+  text-transform: uppercase; /* Uppercase header text. */
+  font-size: 12px; /* Reduce header font size. */
+  letter-spacing: 1px; /* Add letter spacing. */
+  color: var(--muted); /* Use muted color. */
+} /* Close header cell styles. */
+/* Spacer for readability. */
+.muted { /* Style muted helper text. */
+  color: var(--muted); /* Use muted color. */
+  font-size: 13px; /* Set small font size. */
+} /* Close muted styles. */
+/* Spacer for readability. */
+.empty-state { /* Style empty state text. */
+  margin-top: 16px; /* Add top margin. */
+  text-align: center; /* Center text. */
+  color: var(--muted); /* Use muted color. */
+} /* Close empty-state styles. */
+/* Spacer for readability. */
+.site-footer { /* Style the site footer. */
+  padding: 22px clamp(20px, 4vw, 72px); /* Set responsive padding. */
+  text-align: center; /* Center footer text. */
+  color: var(--muted); /* Use muted color. */
+  border-top: 1px solid var(--border); /* Add top border. */
+  background: rgba(255, 255, 255, 0.8); /* Set subtle background. */
+} /* Close site-footer styles. */
+/* Spacer for readability. */
+@media (max-width: 720px) { /* Start mobile breakpoint. */
+  .filter-group.wide { /* Target wide filters on small screens. */
+    grid-column: span 1; /* Reduce span to one column. */
+  } /* Close wide filter styles. */
+  /* Spacer for readability. */
+  .site-nav { /* Adjust nav on small screens. */
+    flex-wrap: wrap; /* Allow wrapping. */
+    justify-content: flex-end; /* Align to the right. */
+  } /* Close small screen nav styles. */
+} /* Close mobile breakpoint. */
+/* Spacer for readability. */
+@media print { /* Start print styles. */
+  body { /* Style body for print. */
+    background: #fff; /* Use white background. */
+  } /* Close print body styles. */
+  /* Spacer for readability. */
+  .site-header, /* Hide header when printing. */
+  .filters, /* Hide filters when printing. */
+  .action-row, /* Hide actions when printing. */
+  #logout-btn { /* Hide logout button when printing. */
+    display: none; /* Remove from print layout. */
+  } /* Close print hide rules. */
+  /* Spacer for readability. */
+  .table-card { /* Simplify table card for print. */
+    box-shadow: none; /* Remove shadow. */
+    border: none; /* Remove border. */
+    padding: 0; /* Remove padding. */
+  } /* Close print table styles. */
+} /* Close print breakpoint. */

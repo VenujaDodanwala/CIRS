@@ -1,0 +1,53 @@
+<!DOCTYPE html> <!-- Declare the HTML5 document type. -->
+<html lang="en"> <!-- Start the HTML document and set language. -->
+<head> <!-- Open the document head. -->
+  <meta charset="UTF-8" /> <!-- Set UTF-8 character encoding. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Enable responsive viewport scaling. -->
+  <title>CIRS | Admin Login</title> <!-- Set the browser tab title. -->
+  <link rel="stylesheet" href="../assets/styles.css" /> <!-- Load shared styles. -->
+</head> <!-- Close the document head. -->
+<body data-page="admin-login"> <!-- Open body and mark the admin login page. -->
+  <header class="site-header"> <!-- Start the site header. -->
+    <div class="brand">CIRS</div> <!-- Show the site brand. -->
+    <nav class="site-nav"> <!-- Start the main navigation. -->
+      <a href="../index.html">Home</a> <!-- Link back to landing page. -->
+      <a href="../student/report-issue.html">Report Issue</a> <!-- Link to student form. -->
+    </nav> <!-- Close the navigation. -->
+  </header> <!-- Close the header. -->
+  <!-- Spacer for layout separation. -->
+  <main class="page"> <!-- Start main content. -->
+    <section class="page-header"> <!-- Start page header section. -->
+      <h1>Admin Login</h1> <!-- Page heading. -->
+      <p>Use the demo credentials to access the admin dashboard.</p> <!-- Page description. -->
+    </section> <!-- Close page header. -->
+    <!-- Spacer for layout separation. -->
+    <section class="card form-card"> <!-- Start the login card. -->
+      <form id="admin-login-form" novalidate> <!-- Open the login form. -->
+        <div class="form-grid"> <!-- Start the form grid layout. -->
+          <div class="form-field"> <!-- Start username field. -->
+            <label for="username">Username</label> <!-- Username label. -->
+            <input type="text" id="username" name="username" required /> <!-- Username input. -->
+          </div> <!-- Close username field. -->
+          <div class="form-field"> <!-- Start password field. -->
+            <label for="password">Password</label> <!-- Password label. -->
+            <input type="password" id="password" name="password" required /> <!-- Password input. -->
+          </div> <!-- Close password field. -->
+        </div> <!-- Close form grid. -->
+        <div class="form-actions"> <!-- Start form actions. -->
+          <button class="btn primary" type="submit">Login</button> <!-- Submit login button. -->
+          <a class="btn ghost" href="../index.html">Back to Home</a> <!-- Back to home link. -->
+        </div> <!-- Close form actions. -->
+        <p class="form-error" id="login-error" aria-live="polite"></p> <!-- Login error message. -->
+        <p class="hint">Demo credentials: admin / admin123</p> <!-- Demo credentials hint. -->
+      </form> <!-- Close login form. -->
+    </section> <!-- Close login card. -->
+  </main> <!-- Close main content. -->
+  <!-- Spacer for layout separation. -->
+  <footer class="site-footer"> <!-- Start footer. -->
+    <p>Admin access uses session storage only.</p> <!-- Footer note text. -->
+  </footer> <!-- Close footer. -->
+  <!-- Spacer for layout separation. -->
+  <script src="../assets/app.js"></script> <!-- Load shared helpers. -->
+  <script src="../assets/admin.js"></script> <!-- Load admin page logic. -->
+</body> <!-- Close body. -->
+</html> <!-- Close HTML document. -->

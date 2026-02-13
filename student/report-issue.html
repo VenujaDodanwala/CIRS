@@ -1,0 +1,90 @@
+<!DOCTYPE html> <!-- Declare the HTML5 document type. -->
+<html lang="en"> <!-- Start the HTML document and set language. -->
+<head> <!-- Open the document head. -->
+  <meta charset="UTF-8" /> <!-- Set UTF-8 character encoding. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Enable responsive viewport scaling. -->
+  <title>CIRS | Report an Issue</title> <!-- Set the browser tab title. -->
+  <link rel="stylesheet" href="../assets/styles.css" /> <!-- Load shared styles. -->
+</head> <!-- Close the document head. -->
+<body data-page="report-issue"> <!-- Open body and mark the report page. -->
+  <header class="site-header"> <!-- Start the site header. -->
+    <div class="brand">CIRS</div> <!-- Show the site brand. -->
+    <nav class="site-nav"> <!-- Start the main navigation. -->
+      <a href="../index.html">Home</a> <!-- Link back to landing page. -->
+      <a href="my-issues.html">My Issues</a> <!-- Link to issue tracking. -->
+    </nav> <!-- Close the navigation. -->
+  </header> <!-- Close the header. -->
+  <!-- Spacer for layout separation. -->
+  <main class="page"> <!-- Start main page content. -->
+    <section class="page-header"> <!-- Start page header section. -->
+      <h1>Report an Issue</h1> <!-- Page heading. -->
+      <p>Help the campus team resolve problems quickly with clear details.</p> <!-- Page description. -->
+    </section> <!-- Close page header. -->
+    <!-- Spacer for layout separation. -->
+    <section class="card form-card"> <!-- Start the form card. -->
+      <form id="issue-form" novalidate> <!-- Open the issue submission form. -->
+        <div class="form-grid"> <!-- Start the form grid layout. -->
+          <div class="form-field"> <!-- Start category field. -->
+            <label for="category">Category</label> <!-- Label for category select. -->
+            <select id="category" name="category" required> <!-- Category dropdown. -->
+              <option value="">Select a category</option> <!-- Placeholder option. -->
+              <option>Wi-Fi/Internet</option> <!-- Category option. -->
+              <option>Furniture</option> <!-- Category option. -->
+              <option>Lighting/Electricity</option> <!-- Category option. -->
+              <option>Cleanliness</option> <!-- Category option. -->
+              <option>Lab Equipment</option> <!-- Category option. -->
+              <option>Classroom</option> <!-- Category option. -->
+              <option>Other</option> <!-- Category option. -->
+            </select> <!-- Close category select. -->
+            <div class="field-error" id="category-error"></div> <!-- Category error message. -->
+          </div> <!-- Close category field. -->
+          <!-- Spacer for layout separation. -->
+          <div class="form-field"> <!-- Start location field. -->
+            <label for="location">Location</label> <!-- Label for location input. -->
+            <input <!-- Start location input. -->
+              type="text" <!-- Define input type. -->
+              id="location" <!-- Set input id. -->
+              name="location" <!-- Set input name. -->
+              placeholder="Lab 2 / Auditorium / Hostel / Classroom A" <!-- Provide hint text. -->
+              required <!-- Mark as required. -->
+            /> <!-- Close location input. -->
+            <div class="field-error" id="location-error"></div> <!-- Location error message. -->
+          </div> <!-- Close location field. -->
+          <!-- Spacer for layout separation. -->
+          <div class="form-field full"> <!-- Start description field. -->
+            <label for="description">Description</label> <!-- Label for description. -->
+            <textarea <!-- Start description textarea. -->
+              id="description" <!-- Set textarea id. -->
+              name="description" <!-- Set textarea name. -->
+              rows="5" <!-- Set textarea rows. -->
+              minlength="10" <!-- Require minimum length. -->
+              placeholder="Describe the issue in at least 10 characters" <!-- Provide hint text. -->
+              required <!-- Mark as required. -->
+            ></textarea> <!-- Close description textarea. -->
+            <div class="field-error" id="description-error"></div> <!-- Description error message. -->
+          </div> <!-- Close description field. -->
+          <!-- Spacer for layout separation. -->
+          <div class="form-field full"> <!-- Start image field. -->
+            <label for="image">Optional Image</label> <!-- Label for image input. -->
+            <input type="file" id="image" name="image" accept="image/*" /> <!-- Image file input. -->
+            <p class="hint">Images are stored locally in your browser only.</p> <!-- Image hint text. -->
+          </div> <!-- Close image field. -->
+        </div> <!-- Close form grid. -->
+        <!-- Spacer for layout separation. -->
+        <div class="form-actions"> <!-- Start form actions. -->
+          <button class="btn primary" type="submit">Submit Issue</button> <!-- Submit button. -->
+          <a class="btn ghost" href="my-issues.html">View My Issues</a> <!-- Link to tracking page. -->
+        </div> <!-- Close form actions. -->
+        <p class="form-success" id="form-success" aria-live="polite"></p> <!-- Success message area. -->
+      </form> <!-- Close the form. -->
+    </section> <!-- Close form card. -->
+  </main> <!-- Close main content. -->
+  <!-- Spacer for layout separation. -->
+  <footer class="site-footer"> <!-- Start footer. -->
+    <p>Need admin access? Use the Admin Dashboard link on the home page.</p> <!-- Footer guidance text. -->
+  </footer> <!-- Close footer. -->
+  <!-- Spacer for layout separation. -->
+  <script src="../assets/app.js"></script> <!-- Load shared helpers. -->
+  <script src="../assets/student.js"></script> <!-- Load student page logic. -->
+</body> <!-- Close body. -->
+</html> <!-- Close HTML document. -->
